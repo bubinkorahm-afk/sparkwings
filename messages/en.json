@@ -45,6 +45,30 @@
     "pause": "Pause carousel",
     "play": "Play carousel",
     "slideCta": "Learn more",
+    "stat3Value": "IN + KSA",
+    "stat3Label": "India & Saudi Arabia",
+    "tagline": "Modern · Fast · Secure · Scalable",
+    "tiles": {
+      "odoo": "Odoo ERP",
+      "zatca": "ZATCA E-invoicing",
+      "products": "Our Products",
+      "web": "Websites & Email"
+    },
+    "laptop": {
+      "alt": "Illustration: a laptop showing a Sparkwings business dashboard with a sales chart and a ZATCA-cleared invoice badge",
+      "nav1": "Home",
+      "nav2": "Solutions",
+      "nav3": "Products",
+      "nav4": "Work",
+      "navCta": "Contact us",
+      "title": "Grow your business on Odoo",
+      "sub": "ERP, ZATCA e-invoicing and custom apps",
+      "cta": "Get started",
+      "cta2": "See products",
+      "chartTitle": "Monthly sales",
+      "cleared": "ZATCA cleared",
+      "worksWith": "Works with"
+    },
     "slides": {
       "odoo": {
         "eyebrow": "ERP",

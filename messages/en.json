@@ -19,7 +19,11 @@
       "website": "English & Arabic websites",
       "workspace": "Business email, domains and setup",
       "routewings": "Van sales and route sales field app",
-      "billing": "ZATCA-compliant billing for small shops"
+      "billing": "ZATCA-compliant billing for small shops",
+      "trustee": "Church & parish management on Odoo 20",
+      "vehicleService": "Workshop & garage ERP on Odoo 20",
+      "studentMasterDb": "Student, attendance & exam results portal",
+      "examPortal": "Timed mock exams with instant scoring"
     }
   },
   "hero": {
@@ -78,7 +82,7 @@
       "Billing Software",
       "Websites",
       "Google Workspace",
-      "Odoo Training"
+      "Training Academy"
     ]
   },
   "services": {
@@ -106,12 +110,12 @@
       "visualLabel": "Illustration: a ZATCA tax invoice with a QR code, marked as cleared"
     },
     "software": {
-      "title": "Software & Web",
-      "desc": "Web and mobile apps built around your workflow, bilingual websites, and the business email and domains to go with them.",
+      "title": "Custom Odoo Modules & Cloud Web Apps",
+      "desc": "Beyond standard ERP implementation, we build ready-to-deploy industry solutions for businesses, institutions and community organizations across India and Saudi Arabia.",
       "features": [
-        "Web & mobile apps",
-        "English & Arabic websites",
-        "Google Workspace & domains"
+        "Odoo 20 vertical modules: SliceFlow POS (pizza & QSR), The Trustee (church & parish management) and Vehicle Service Center Management (workshop job cards & inventory)",
+        "Node.js cloud apps: The StudentMasterDB (student & attendance portal) and our interactive Online Exam & Practice App",
+        "English & Arabic websites, Google Workspace & domains"
       ],
       "cta": "See our work",
       "visualLabel": "Illustration: a browser window and a phone showing a custom app"
@@ -119,6 +123,7 @@
   },
   "products": {
     "title": "Our Products",
+    "viewAll": "View all products",
     "routewings": {
       "label": "Field sales app",
       "title": "Routewings",
@@ -130,6 +135,30 @@
       "title": "Sparkwings Billing",
       "desc": "ZATCA-compliant billing for small shops in Saudi Arabia. Arabic and English receipts, printed on thermal or A4.",
       "cta": "Book a free trial"
+    },
+    "trustee": {
+      "label": "Odoo 20 · Churches & parishes",
+      "title": "The Trustee",
+      "desc": "Parish administration and financial governance: family and member directory, sacramental registers and certificates, subscription and offertory accounting, and trustee committee workflows.",
+      "cta": "Request a parish demo"
+    },
+    "vehicleService": {
+      "label": "Odoo 20 · Workshops & garages",
+      "title": "Vehicle Service Center",
+      "desc": "Job card to invoice: digital vehicle check-in, live technician tracking, spare parts issued from the job card, and one-click GST or ZATCA VAT invoices.",
+      "cta": "Book a workshop walkthrough"
+    },
+    "studentMasterDb": {
+      "label": "Node.js · Schools & academies",
+      "title": "The StudentMasterDB",
+      "desc": "Cloud-based student profiles, batch/class rosters, daily attendance and exam results, with Admin and Teacher portals.",
+      "cta": "Request a demo"
+    },
+    "examPortal": {
+      "label": "Node.js · Assessment",
+      "title": "Online Exam & Practice Portal",
+      "desc": "Timed mock exams, randomized question banks, instant scoring with answer review, and a mobile-first interface for students and trainees.",
+      "cta": "Try the practice portal"
     }
   },
   "fitFinder": {
@@ -197,7 +226,7 @@
       "custom": "Custom software",
       "website": "Website development",
       "workspace": "Google Workspace",
-      "training": "Odoo training"
+      "training": "Training course (Python, Full-Stack, Odoo, AI & ML)"
     },
     "submit": "Book my consultation",
     "sending": "Sending…",
@@ -205,7 +234,20 @@
     "error": "Something went wrong. Please try again, or message us on WhatsApp.",
     "required": "Please fill in all fields.",
     "phoneInvalid": "Please enter a valid phone number with country code.",
-    "rateLimited": "Too many requests. Please wait a few minutes, or message us on WhatsApp."
+    "rateLimited": "Too many requests. Please wait a few minutes, or message us on WhatsApp.",
+    "companyLabel": "Company",
+    "optional": "optional",
+    "emailLabel": "Email",
+    "countryLabel": "Country",
+    "countryPlaceholder": "Choose a country",
+    "countries": {
+      "india": "India",
+      "saudi": "Saudi Arabia",
+      "gcc": "Other GCC country",
+      "other": "Other"
+    },
+    "messageLabel": "Message",
+    "emailInvalid": "Please enter a valid email address."
   },
   "footer": {
     "tagline": "Transforming Ideas Into Technology",
@@ -221,12 +263,17 @@
     "products": "Products",
     "productsLinks": {
       "routewings": "Routewings",
-      "billing": "Sparkwings Billing"
+      "billing": "Sparkwings Billing",
+      "trustee": "The Trustee",
+      "vehicleService": "Vehicle Service Center",
+      "studentMasterDb": "The StudentMasterDB",
+      "examPortal": "Online Exam Portal",
+      "all": "All products"
     },
     "company": "Company",
     "companyLinks": {
       "work": "Our Work",
-      "training": "Training",
+      "training": "Training Academy",
       "about": "About Us",
       "insights": "Insights"
     },
@@ -334,5 +381,12 @@
         "body": "Point-of-sale billing for shops and showrooms, connected to stock and accounts — on Odoo POS or Sparkwings Billing."
       }
     }
+  },
+  "page": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "faqTitle": "Frequently asked questions",
+    "placeholderNote": "Placeholder — real content coming soon",
+    "popular": "Most popular"
   }
 }

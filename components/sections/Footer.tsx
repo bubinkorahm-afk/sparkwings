@@ -19,6 +19,11 @@ const solutions = [
 const products = [
   ['routewings', '/products/routewings'],
   ['billing', '/products/sparkwings-billing'],
+  ['trustee', '/products/the-trustee'],
+  ['vehicleService', '/products/vehicle-service-center'],
+  ['studentMasterDb', '/products/studentmasterdb'],
+  ['examPortal', '/products/online-exam-portal'],
+  ['all', '/products'],
 ] as const;
 
 const company = [

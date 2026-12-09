@@ -20,6 +20,10 @@ const solutionsLinks = [
 const productsLinks = [
   { key: 'routewings', href: '/products/routewings' },
   { key: 'billing', href: '/products/sparkwings-billing' },
+  { key: 'trustee', href: '/products/the-trustee' },
+  { key: 'vehicleService', href: '/products/vehicle-service-center' },
+  { key: 'studentMasterDb', href: '/products/studentmasterdb' },
+  { key: 'examPortal', href: '/products/online-exam-portal' },
 ] as const;
 
 const plainLinks = [
@@ -123,10 +127,18 @@ export function Header() {
               label={t('products')}
               open={openMenu === 'products'}
               onToggle={() => setOpenMenu(m => (m === 'products' ? null : 'products'))}
+              wide
             >
               {productsLinks.map(l => (
                 <MenuItem key={l.key} href={l.href} title={ft(`productsLinks.${l.key}`)} desc={t(`menu.${l.key}`)} />
               ))}
+              <Link
+                href="/products"
+                className="col-span-2 mt-1 flex items-center justify-center gap-1.5 rounded-2xl border-t border-white/10 p-3 text-[14px] font-medium text-muted transition-colors hover:bg-white/5 hover:text-fg"
+              >
+                {ft('productsLinks.all')}
+                <Arrow size={13} />
+              </Link>
             </MegaMenu>
             {plainLinks.map(l => (
               <Link key={l.key} href={l.href} className={cn(labelCls, 'text-muted transition-colors hover:text-fg')}>
@@ -183,6 +195,7 @@ export function Header() {
                   {ft(`productsLinks.${l.key}`)}
                 </MobileSubLink>
               ))}
+              <MobileSubLink href="/products">{ft('productsLinks.all')}</MobileSubLink>
             </MobileGroup>
             {plainLinks.map(l => (
               <Link

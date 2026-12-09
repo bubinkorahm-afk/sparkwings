@@ -6,9 +6,20 @@ import { Reveal } from '@/components/ui/Reveal';
 import { bodyCls } from '@/components/ui/SectionTitle';
 import { LeadForm } from '@/components/sections/LeadForm';
 import { site } from '@/lib/site';
+import type { LeadService } from '@/content/home';
 import { cn } from '@/lib/utils';
 
-export async function CtaPanel() {
+type Props = {
+  title?: string;
+  titleGrad?: string;
+  body?: string;
+  service?: LeadService;
+  variant?: 'quick' | 'full';
+  notes?: string;
+};
+
+/** Consultation panel + lead form. Defaults to the homepage copy; inner pages pass their own. */
+export async function CtaPanel({ title, titleGrad, body, service, variant, notes }: Props = {}) {
   const t = await getTranslations('cta');
 
   return (
@@ -22,9 +33,9 @@ export async function CtaPanel() {
             <div className="relative grid gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h2 id="cta-title" className="font-display text-[clamp(30px,3.6vw,50px)] leading-[1.12] font-medium tracking-[-1.5px] text-fg">
-                  {t('title')} <span className="gradient-text">{t('titleGrad')}</span>
+                  {title ?? t('title')} <span className="gradient-text">{titleGrad ?? (title ? '' : t('titleGrad'))}</span>
                 </h2>
-                <p className={cn(bodyCls, 'mt-6 max-w-md')}>{t('body')}</p>
+                <p className={cn(bodyCls, 'mt-6 max-w-md')}>{body ?? t('body')}</p>
                 <ul className="mt-8 flex flex-col gap-4">
                   {(['in', 'sa'] as const).map(region => (
                     <li key={region}>
@@ -46,7 +57,7 @@ export async function CtaPanel() {
                 </ul>
               </div>
 
-              <LeadForm />
+              <LeadForm service={service} variant={variant} notes={notes} />
             </div>
           </div>
         </Reveal>

@@ -5,24 +5,39 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, CircleCheck } from 'lucide-react';
 import { usePathname } from '@/i18n/navigation';
 import { Button } from '@/components/ui/Button';
-import { leadServices } from '@/content/home';
+import { leadServices, type LeadService } from '@/content/home';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid' | 'phone' | 'limited';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid' | 'phone' | 'email' | 'limited';
 
 const fieldCls =
   'block w-full min-h-14 rounded-2xl border border-white/15 bg-white/[0.04] px-5 text-[16px] text-fg placeholder:text-muted/70 transition-colors hover:border-white/30 focus:border-accent-2 focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-accent-1';
 const labelCls = 'mb-2 block text-[12px] font-bold uppercase tracking-[1px] text-muted';
 
 const PHONE = /^\+?[0-9][0-9\s\-()]{6,19}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const countries = ['india', 'saudi', 'gcc', 'other'] as const;
 
-/** Quick consultation form → POST /api/lead → database + Odoo CRM. */
-export function LeadForm() {
+type Props = {
+  /** Preselect the "I need" option */
+  service?: LeadService;
+  /** "full" adds company, country, email and message (contact page) */
+  variant?: 'quick' | 'full';
+  /** Extra context sent with the lead (e.g. ERP Fit Finder answers) */
+  notes?: string;
+  /** Unique prefix when more than one form is on a page */
+  idPrefix?: string;
+};
+
+/** Lead form → POST /api/lead → database + Odoo CRM. */
+export function LeadForm({ service, variant = 'quick', notes, idPrefix = 'lead' }: Props) {
   const t = useTranslations('cta');
   const locale = useLocale();
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>('idle');
+  const full = variant === 'full';
+  const id = (name: string) => `${idPrefix}-${name}`;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,6 +50,12 @@ export function LeadForm() {
       setStatus('phone');
       return;
     }
+    if (data.email && !EMAIL.test(data.email.trim())) {
+      setStatus('email');
+      return;
+    }
+    if (data.country) data.country = t(`countries.${data.country as (typeof countries)[number]}`);
+    if (notes) data.notes = notes;
     setStatus('sending');
     try {
       const res = await fetch('/api/lead', {
@@ -62,23 +83,38 @@ export function LeadForm() {
     );
   }
 
-  const message = { error: t('error'), invalid: t('required'), phone: t('phoneInvalid'), limited: t('rateLimited') }[status as string];
+  const message = {
+    error: t('error'),
+    invalid: t('required'),
+    phone: t('phoneInvalid'),
+    email: t('emailInvalid'),
+    limited: t('rateLimited'),
+  }[status as string];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className={cn('grid gap-5', full && 'sm:grid-cols-2')}>
       <div>
-        <label htmlFor="lead-name" className={labelCls}>
+        <label htmlFor={id('name')} className={labelCls}>
           {t('nameLabel')}
         </label>
-        <input id="lead-name" name="name" type="text" autoComplete="name" required maxLength={120} className={fieldCls} />
+        <input id={id('name')} name="name" type="text" autoComplete="name" required maxLength={120} className={fieldCls} />
       </div>
 
+      {full && (
+        <div>
+          <label htmlFor={id('company')} className={labelCls}>
+            {t('companyLabel')} <span className="normal-case tracking-normal font-normal">({t('optional')})</span>
+          </label>
+          <input id={id('company')} name="company" type="text" autoComplete="organization" maxLength={160} className={fieldCls} />
+        </div>
+      )}
+
       <div>
-        <label htmlFor="lead-wa" className={labelCls}>
+        <label htmlFor={id('wa')} className={labelCls}>
           {t('waLabel')}
         </label>
         <input
-          id="lead-wa"
+          id={id('wa')}
           name="whatsapp"
           type="tel"
           inputMode="tel"
@@ -86,42 +122,68 @@ export function LeadForm() {
           dir="ltr"
           required
           maxLength={20}
-          aria-describedby="lead-wa-hint"
+          aria-describedby={id('wa-hint')}
           aria-invalid={status === 'phone'}
           placeholder="+91 / +966"
           className={cn(fieldCls, 'rtl:text-right')}
         />
-        <p id="lead-wa-hint" className="mt-2 text-[13px] text-muted">
+        <p id={id('wa-hint')} className="mt-2 text-[13px] text-muted">
           {t('waHint')}
         </p>
       </div>
 
-      <div>
-        <label htmlFor="lead-need" className={labelCls}>
-          {t('needLabel')}
-        </label>
-        <div className="relative">
-          <select id="lead-need" name="service" required defaultValue="" className={cn(fieldCls, 'appearance-none pe-12')}>
-            <option value="" disabled className="bg-surface">
-              {t('needPlaceholder')}
-            </option>
-            {leadServices.map(s => (
-              <option key={s} value={s} className="bg-surface">
-                {t(`needOptions.${s}`)}
-              </option>
-            ))}
-          </select>
-          <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute end-5 top-1/2 -translate-y-1/2 text-muted" />
+      {full && (
+        <div>
+          <label htmlFor={id('email')} className={labelCls}>
+            {t('emailLabel')} <span className="normal-case tracking-normal font-normal">({t('optional')})</span>
+          </label>
+          <input
+            id={id('email')}
+            name="email"
+            type="email"
+            autoComplete="email"
+            dir="ltr"
+            maxLength={200}
+            aria-invalid={status === 'email'}
+            className={cn(fieldCls, 'rtl:text-right')}
+          />
         </div>
-      </div>
+      )}
+
+      {full && (
+        <Select id={id('country')} name="country" label={t('countryLabel')} placeholder={t('countryPlaceholder')}>
+          {countries.map(c => (
+            <option key={c} value={c} className="bg-surface">
+              {t(`countries.${c}`)}
+            </option>
+          ))}
+        </Select>
+      )}
+
+      <Select id={id('need')} name="service" label={t('needLabel')} placeholder={t('needPlaceholder')} defaultValue={service} required>
+        {leadServices.map(s => (
+          <option key={s} value={s} className="bg-surface">
+            {t(`needOptions.${s}`)}
+          </option>
+        ))}
+      </Select>
+
+      {full && (
+        <div className="sm:col-span-2">
+          <label htmlFor={id('message')} className={labelCls}>
+            {t('messageLabel')} <span className="normal-case tracking-normal font-normal">({t('optional')})</span>
+          </label>
+          <textarea id={id('message')} name="message" rows={4} maxLength={2000} className={cn(fieldCls, 'py-4')} />
+        </div>
+      )}
 
       {/* Honeypot — hidden from people, tempting to bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="lead-website">Website</label>
-        <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-2">
+      <div className={cn('mt-2', full && 'sm:col-span-2')}>
         <Button type="submit" size="lg" arrow disabled={status === 'sending'} className="w-full sm:w-auto">
           {status === 'sending' ? t('sending') : t('submit')}
         </Button>
@@ -130,5 +192,40 @@ export function LeadForm() {
         </p>
       </div>
     </form>
+  );
+}
+
+function Select({
+  id,
+  name,
+  label,
+  placeholder,
+  defaultValue,
+  required,
+  children,
+}: {
+  id: string;
+  name: string;
+  label: string;
+  placeholder: string;
+  defaultValue?: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className={labelCls}>
+        {label}
+      </label>
+      <div className="relative">
+        <select id={id} name={name} required={required} defaultValue={defaultValue ?? ''} className={cn(fieldCls, 'appearance-none pe-12')}>
+          <option value="" disabled className="bg-surface">
+            {placeholder}
+          </option>
+          {children}
+        </select>
+        <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute end-5 top-1/2 -translate-y-1/2 text-muted" />
+      </div>
+    </div>
   );
 }

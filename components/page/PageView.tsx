@@ -39,11 +39,11 @@ function Ctas({ ctas, className }: { ctas: Cta[]; className?: string }) {
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
       {ctas.map(c =>
         c.primary ? (
-          <Button key={c.href + c.label} href={c.href} size="lg" arrow track={c.href.includes('consultation') || c.href === '/contact' ? 'demo_click' : undefined}>
+          <Button key={c.href + c.label} href={c.href} external={c.external} size="lg" arrow track={c.href.includes('consultation') || c.href === '/contact' ? 'demo_click' : undefined}>
             {c.label}
           </Button>
         ) : (
-          <PillLink key={c.href + c.label} href={c.href}>
+          <PillLink key={c.href + c.label} href={c.href} external={c.external}>
             {c.label}
           </PillLink>
         ),

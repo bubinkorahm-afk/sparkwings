@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { testimonialPlaceholderSlots } from '@/content/home';
 import { getSiteContent } from '@/lib/content';
+import { workCases } from '@/content/pages/work';
 
 /**
  * Published testimonials from /admin/content. Until there are any, placeholder cards are shown —
@@ -114,7 +115,10 @@ export async function Testimonials() {
             <ul className="mt-6 flex flex-wrap justify-center gap-3">
               {content.pastProjects.map(p => (
                 <li key={p.id}>
-                  <PillLink href={`/work/${p.slug}`} className="text-[14px] font-medium tracking-normal normal-case">
+                  <PillLink
+                    href={p.slug in workCases ? `/work/${p.slug}` : '/work'}
+                    className="text-[14px] font-medium tracking-normal normal-case"
+                  >
                     {p.label[locale] || p.label.en}
                   </PillLink>
                 </li>

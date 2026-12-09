@@ -20,7 +20,8 @@ export type IconName =
 
 export type VisualKey = 'odoo' | 'zatca' | 'routewings' | 'billing' | 'web';
 
-export type Cta = { label: string; href: string; primary?: boolean };
+/** `href` is a locale-less internal path, an #anchor, or a full URL with `external` (opens in a new tab) */
+export type Cta = { label: string; href: string; primary?: boolean; external?: boolean };
 
 export type Hero = {
   eyebrow: string;

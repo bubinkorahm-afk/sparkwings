@@ -5,6 +5,7 @@ import { Hero } from '@/components/sections/Hero';
 import { Ribbon } from '@/components/sections/Ribbon';
 import { Services } from '@/components/sections/Services';
 import { Products } from '@/components/sections/Products';
+import { Posters } from '@/components/sections/Posters';
 import { FitFinderTeaser } from '@/components/sections/FitFinderTeaser';
 import { StatsBand } from '@/components/sections/StatsBand';
 import { LocalSeo } from '@/components/sections/LocalSeo';
@@ -35,6 +36,7 @@ export default async function HomePage() {
       <Ribbon />
       <Services />
       <Products />
+      <Posters />
       <FitFinderTeaser />
       <StatsBand />
       <LocalSeo />

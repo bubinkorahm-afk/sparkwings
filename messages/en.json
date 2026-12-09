@@ -161,6 +161,33 @@
       "cta": "Try the practice portal"
     }
   },
+  "posters": {
+    "title": "Product posters",
+    "intro": "Custom Odoo 20 modules and Node.js web apps, built for India and Saudi Arabia. Tap a poster to see it full size.",
+    "openFull": "(opens the full-size poster in a new tab)",
+    "items": {
+      "overview": {
+        "title": "All our products",
+        "caption": "Odoo 20 modules & Node.js web apps",
+        "alt": "Poster: Innovative Software Solutions for Business & Education — SliceFlow POS, Vehicle Service Center, The Trustee, The StudentMasterDB and the Exam & Practice Portal"
+      },
+      "sliceflow": {
+        "title": "SliceFlow POS",
+        "caption": "Pizza & restaurant POS on Odoo 20",
+        "alt": "Poster: SliceFlow POS — POS till and table service, delivery app sync (HungerStation, Jahez, Keeta, Talabat), live kitchen screen, auto recipe stock, customer display and CRM, owner reports with 15% VAT and ZATCA"
+      },
+      "vehicleKsa": {
+        "title": "Vehicle Service Center — Saudi Arabia",
+        "caption": "Job card to invoice, 15% VAT & ZATCA ready",
+        "alt": "Poster: Vehicle Service Center Management on Odoo — job card creation, start service, spare parts and inventory, completed job, final invoice with 15% KSA VAT and ZATCA"
+      },
+      "vehicleIndia": {
+        "title": "Vehicle Service Center — India",
+        "caption": "Job card to invoice, GST & e-invoice ready",
+        "alt": "Poster: Vehicle Service Center Management on Odoo — job card creation with vehicle RC details, technician tracking, spare parts and inventory, completed job, final invoice with GST and e-invoicing"
+      }
+    }
+  },
   "fitFinder": {
     "eyebrow": "ERP Fit Finder",
     "title": "Which Odoo apps",

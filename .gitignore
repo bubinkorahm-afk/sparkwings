@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local embedded database (dev)
 /.data/
+
+# original poster artwork (web-sized copies live in public/images/posters)
+/images/
